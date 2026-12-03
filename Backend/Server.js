@@ -1231,12 +1231,11 @@ app.put("/api/sections/:id", authenticateUser, requireAdmin, async (request, res
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-// If your folder is Backend/frontend/dist, change this line to: path.join(__dirname, "frontend", "dist")
 const frontendPath = path.join(__dirname, "dist");
 
 app.use(express.static(frontendPath));
 
-app.get("*", (_request, response) => {
+app.get(/.*/, (_request, response) => {
   response.sendFile(path.join(frontendPath, "index.html"));
 });
 
