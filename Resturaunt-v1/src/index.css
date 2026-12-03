@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+.menu-page-heading {
+  padding-top: 128px;
+  letter-spacing: -0.025em;
+}
+
+.menu-page-heading::after,
+.menu-section-heading::after {
+  display: block;
+  height: 4px;
+  margin-right: auto;
+  margin-left: auto;
+  border-radius: 9999px;
+  background: #e6a21a;
+  content: "";
+}
+
+.menu-page-heading::after {
+  width: 4rem;
+  margin-top: 1rem;
+}
+
+.menu-section-heading {
+  padding-top: 40px;
+  letter-spacing: 0.06em;
+}
+
+.menu-section-heading::after {
+  width: 3rem;
+  margin-top: 0.75rem;
+}
+
+.featured-carousel .swiper-slide {
+  height: auto;
+}
+
+.featured-carousel .swiper-pagination {
+  left: 50%;
+  bottom: 1rem;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: rgb(209 213 219 / 90%);
+}
+
+.featured-carousel .swiper-pagination-bullet {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0 !important;
+  background: #000;
+  opacity: 0.45;
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+}
+
+.featured-carousel .swiper-pagination-bullet-active {
+  transform: scale(1);
+  opacity: 1;
+}
