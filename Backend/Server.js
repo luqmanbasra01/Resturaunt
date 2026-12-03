@@ -9,6 +9,8 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import dns from "node:dns";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
@@ -271,10 +273,6 @@ function getPakistanDayRange(date) {
   const start = new Date(utcDay.getTime() - 5 * 60 * 60 * 1000);
   return { start, end: new Date(start.getTime() + 24 * 60 * 60 * 1000) };
 }
-
-app.get("/", (_request, response) => {
-  response.json({ message: "Restaurant API is running." });
-});
 
 app.get("/health", (_request, response) => {
   const isConnected = mongoose.connection.readyState === 1;
@@ -1229,6 +1227,17 @@ app.put("/api/sections/:id", authenticateUser, requireAdmin, async (request, res
     console.error("Failed to update menu section:", error);
     response.status(400).json({ error: "Could not update the menu section." });
   }
+});
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+// If your folder is Backend/frontend/dist, change this line to: path.join(__dirname, "frontend", "dist")
+const frontendPath = path.join(__dirname, "dist");
+
+app.use(express.static(frontendPath));
+
+app.get("*", (_request, response) => {
+  response.sendFile(path.join(frontendPath, "index.html"));
 });
 
 async function startServer() {
