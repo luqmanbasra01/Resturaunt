@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import AuthLayout from "./AuthLayout";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { API_URL } from "../api";
 
 export default function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);

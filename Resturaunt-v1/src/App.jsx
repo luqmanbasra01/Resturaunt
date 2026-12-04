@@ -32,8 +32,8 @@ import Kitchen from "./Pages/Kitchen";
 import Login from "./Pages/Login";
 import Signup from "./Pages/Signup";
 import Reservation from "./Pages/Reservation";
+import { API_URL } from "./api";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const cartStorageKey = "brim-cart";
 
 function readCart() {

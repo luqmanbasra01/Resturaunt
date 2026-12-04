@@ -4,7 +4,8 @@
   "description": "",
   "main": "Server.js",
   "scripts": {
-    "dev": "node Server.js"
+    "dev": "node Server.js",
+    "start": "node Server.js"
   },
   "keywords": [],
   "type": "module",

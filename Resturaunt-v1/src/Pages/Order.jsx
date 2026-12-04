@@ -7,13 +7,12 @@ import menuImage4 from "../assets/menu banner/image-cache (3).webp";
 import menuImage5 from "../assets/menu banner/image-cache (4).webp";
 import menuImage6 from "../assets/menu banner/image-cache (5).webp";
 import menuImage7 from "../assets/menu banner/image-cache (6).webp";
+import { API_URL } from "../api";
 
 const menuItemImages = import.meta.glob(
   "../assets/menuitem/**/*.{jpg,jpeg,png}",
   { eager: true, import: "default" },
 );
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const menuCategories = [
   {

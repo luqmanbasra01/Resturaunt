@@ -2,8 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import AuthLayout from "./AuthLayout";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { API_URL } from "../api";
 
 async function postJson(path, body) {
   const response = await fetch(`${API_URL}${path}`, {
