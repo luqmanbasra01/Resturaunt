@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination } from "swiper/modules";
@@ -170,6 +170,23 @@ function CartAccessGate({ user, isLoading, children }) {
 }
 
 function Home() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((error) => {
+        console.warn("Autoplay prevented:", error);
+      });
+    }
+  }, []);
+
   return (
     <>
       <div
@@ -287,12 +304,15 @@ function Home() {
 
        <div>
          <video
+           ref={videoRef}
            src={process}
            autoPlay
            controls={false}
            muted
            loop
-           className="h-full w-full object-cover"
+           playsInline
+           disablePictureInPicture
+           className="hide-video-controls pointer-events-none h-full w-full object-cover"
          />
        </div>
 

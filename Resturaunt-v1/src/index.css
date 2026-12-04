@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+.hide-video-controls {
+  pointer-events: none;
+}
+
+.hide-video-controls::-webkit-media-controls,
+.hide-video-controls::-webkit-media-controls-enclosure,
+.hide-video-controls::-webkit-media-controls-panel {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 .site-action-button {
   box-sizing: border-box;
   display: inline-flex;
