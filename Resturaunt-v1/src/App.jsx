@@ -288,7 +288,7 @@ function Home() {
        <div>
          <video
            src={process}
-           controls
+           autoplay
            muted
            loop
            className="h-full w-full object-cover"
