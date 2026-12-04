@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+.site-action-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 6rem;
+  width: 6rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
 .menu-page-heading {
   padding-top: 128px;
   letter-spacing: -0.025em;

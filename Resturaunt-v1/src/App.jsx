@@ -497,7 +497,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="whitespace-nowrap rounded-lg bg-white px-3 py-2 text-sm font-bold text-black hover:bg-gray-200"
+                className="site-action-button bg-white text-black hover:bg-gray-200"
               >
                 Log Out
               </button>
@@ -505,7 +505,7 @@ export default function App() {
           ) : (
             <Link
               to="/login"
-              className="flex h-11 w-24 items-center justify-center whitespace-nowrap rounded-lg bg-white px-4 text-sm font-bold text-black hover:border-1 hover:border-white hover:bg-black hover:text-white"
+              className="site-action-button bg-white text-black hover:border-1 hover:border-white hover:bg-black hover:text-white"
             >
               Sign In
             </Link>
@@ -513,7 +513,7 @@ export default function App() {
           {!isAuthLoading && isOrderPage && (!user || user.role === "customer") && (
             <Link
               to="/cart"
-              className="flex h-11 w-24 items-center justify-center whitespace-nowrap rounded-lg border border-white text-sm font-bold text-white hover:bg-white hover:text-black"
+              className="site-action-button border border-white text-white hover:bg-white hover:text-black"
             >
               Cart ({cartItemCount})
             </Link>
