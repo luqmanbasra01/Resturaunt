@@ -22,7 +22,7 @@ export default function Footer({ role }) {
           <h2 className="m-0 text-2xl font-bold text-white">ALREADY A CUSTOMER?</h2>
           <Link
             to="/login"
-            className="site-action-button mt-7 bg-white text-black hover:border-1 hover:border-white hover:bg-black hover:text-white"
+            className="site-action-button footer-sign-in-button mt-7 bg-white text-black hover:border-1 hover:border-white hover:bg-black hover:text-white"
           >
             Sign In
           </Link>

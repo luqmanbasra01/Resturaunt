@@ -25,6 +25,10 @@
   font-weight: 700;
 }
 
+.footer-sign-in-button {
+  flex: none;
+}
+
 .menu-page-heading {
   padding-top: 128px;
   letter-spacing: -0.025em;
